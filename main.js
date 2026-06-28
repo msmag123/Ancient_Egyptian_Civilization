@@ -353,7 +353,12 @@ const EgyptianEncyclopedia = {
             "ramses": "Ramses II ruled 66 years (1279-1213 BC), fathered 111 sons/52 daughters, built Abu Simbel.",
             "tut": "Tutankhamun died age 19 in 1323 BC. Tomb KV62 discovered intact 1922 with 5396 artifacts.",
             "hatshepsut": "Hatshepsut first female pharaoh ruled 22 years (1479-1458 BC), built Deir el-Bahri temple."
-        }
+        },
+        gods: [
+            "Ra, the supreme sun god, depicted with a falcon head and sun disk, sails across the sky in his solar barque each day.",
+            "Osiris, god of the underworld and eternal life, was killed by Set and revived by Isis.",
+            "Horus, the sky god with a falcon head, son of Osiris and Isis, symbol of royal protection."
+        ]
     }
 };
 
