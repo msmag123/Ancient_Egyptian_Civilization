@@ -25,6 +25,9 @@ function toggleLang() {
         });
     }
 
+    // تحديث الاختبار بلغة الواجهة الجديدة
+    initQuiz();
+    updateScore();
 }
 
 // 1. ضع quizData دي في أول الملف مع المتغيرات
@@ -39,7 +42,14 @@ const quizData = {
         { q: "الإله ذو رأس الصقر؟", options: ["حورس", "أنوبيس", "ثوت", "باستت"], correct: 0 },
         { q: "نهر مصر؟", options: ["النيل", "الفرات", "دجلة", "الأردن"], correct: 0 },
         { q: "مدينة الموتى؟", options: ["طيبة", "منف", "سقارة", "أبيدوس"], correct: 2 },
-        { q: "الهرم بتاع مين في الجيزة؟", options: ["خوفو", "دجدفرع", "سقارة", "بني الحسن"], correct: 0 }
+        { q: "الهرم بتاع مين في الجيزة؟", options: ["خوفو", "دجدفرع", "سقارة", "بني الحسن"], correct: 0 },
+        { q: "من فكّ رموز الهيروغليفية؟", options: ["شامبليون", "كارتر", "نابليون", "هيرودوت"], correct: 0 },
+        { q: "من اكتشف مقبرة توت عنخ آمون؟", options: ["هوارد كارتر", "شامبليون", "ماسبيرو", "بلزوني"], correct: 0 },
+        { q: "أول فرعون امرأة؟", options: ["حتشبسوت", "نفرتيتي", "كليوباترا", "نفرتاري"], correct: 0 },
+        { q: "إله التحنيط؟", options: ["أنوبيس", "رع", "تحوت", "بتاح"], correct: 0 },
+        { q: "كم يوماً استغرق التحنيط؟", options: ["70 يوماً", "7 أيام", "30 يوماً", "100 يوم"], correct: 0 },
+        { q: "من بنى الهرم المدرج بسقارة؟", options: ["زوسر", "خوفو", "سنفرو", "خفرع"], correct: 0 },
+        { q: "النبات الذي صُنع منه الورق؟", options: ["البردي", "القطن", "الكتان", "القمح"], correct: 0 }
     ],
     en: [
         { q: "Who built Great Pyramid?", options: ["Khufu", "Ramses", "Tut", "Hatshepsut"], correct: 0 },
@@ -51,12 +61,20 @@ const quizData = {
         { q: "Falcon-headed god?", options: ["Horus", "Anubis", "Thoth", "Bastet"], correct: 0 },
         { q: "Egypt's river?", options: ["Nile", "Euphrates", "Tigris", "Jordan"], correct: 0 },
         { q: "City of the Dead?", options: ["Thebes", "Memphis", "Saqqara", "Abydos"], correct: 2 },
-        { q: "Which pyramid in Giza?", options: ["Khufu", "Djedefre", "Saqqara", "Beni Hasan"], correct: 0 }
+        { q: "Which pyramid in Giza?", options: ["Khufu", "Djedefre", "Saqqara", "Beni Hasan"], correct: 0 },
+        { q: "Who deciphered hieroglyphs?", options: ["Champollion", "Carter", "Napoleon", "Herodotus"], correct: 0 },
+        { q: "Who discovered Tutankhamun's tomb?", options: ["Howard Carter", "Champollion", "Maspero", "Belzoni"], correct: 0 },
+        { q: "First female pharaoh?", options: ["Hatshepsut", "Nefertiti", "Cleopatra", "Nefertari"], correct: 0 },
+        { q: "God of mummification?", options: ["Anubis", "Ra", "Thoth", "Ptah"], correct: 0 },
+        { q: "How long did mummification take?", options: ["70 days", "7 days", "30 days", "100 days"], correct: 0 },
+        { q: "Who built the Step Pyramid at Saqqara?", options: ["Djoser", "Khufu", "Sneferu", "Khafre"], correct: 0 },
+        { q: "Which plant was paper made from?", options: ["Papyrus", "Cotton", "Flax", "Wheat"], correct: 0 }
     ]
 };
 
 function initQuiz() {
-    const quiz = quizData[currentLang][currentQuiz % 10];
+    const questions = quizData[currentLang];
+    const quiz = questions[currentQuiz % questions.length];
     const questionEl = document.getElementById('quiz-question-' + currentLang);
     const optionsEl = document.getElementById('quiz-options');
 
@@ -77,7 +95,8 @@ function checkAnswer(isCorrect) {
     quizTotal++; if (isCorrect) quizScore++;
     event.target.classList.add(isCorrect ? 'correct' : 'wrong');
     if (!isCorrect) {
-        const correctIndex = quizData[currentLang][currentQuiz].correct;
+        const questions = quizData[currentLang];
+        const correctIndex = questions[currentQuiz % questions.length].correct;
         setTimeout(() => document.querySelectorAll('.quiz-option')[correctIndex].classList.add('correct'), 500);
     }
     updateScore();
@@ -95,7 +114,7 @@ function updateScore() {
 }
 
 function nextQuiz() {
-    currentQuiz = (currentQuiz + 1) % 10;
+    currentQuiz = (currentQuiz + 1) % quizData[currentLang].length;
     initQuiz();
 }
 initQuiz();
@@ -313,13 +332,15 @@ const EgyptianEncyclopedia = {
     ar: {
         greetings: [
             "مرحباً بكم. أنا مرشدكم في الحضارة المصرية القديمة. كيف يمكنني مساعدتكم؟",
-            "أهلاً وسهلاً. تفضلوا بالسؤال عن الأهرامات أو الفراعنة أو المعابد.",
+            "أهلاً وسهلاً. تفضلوا بالسؤال عن الأهرامات أو الفراعنة أو المعابد أو الآلهة أو التحنيط.",
             "مساء الخير. يسعدني تقديم المعلومات عن مصر القديمة."
         ],
         pyramids: [
             "هرم خوفو الأكبر بني 2580-2560 ق.م، ارتفاعه الأصلي 146.6م، يضم 2.3 مليون كتلة حجرية وزنها 6 ملايين طن.",
             "هرم خفرع أمامه أبو الهول (73م طول × 20م ارتفاع)، منحوت من صخرة واحدة وزنها 1000 طن.",
-            "بني هرم خوفو بـ100,000 عامل موسمي لمدة 20 سنة باستخدام 800 مليون قدم مربع من الحجر الجيري."
+            "بني هرم خوفو بـ100,000 عامل موسمي لمدة 20 سنة باستخدام 800 مليون قدم مربع من الحجر الجيري.",
+            "هرم زوسر المدرج في سقارة هو أقدم بناء حجري ضخم في العالم، صممه المهندس إيمحوتب نحو 2670 ق.م.",
+            "الهرم المنحني في دهشور يظهر تغيّر زاوية البناء من 54 إلى 43 درجة، مرحلة انتقالية نحو الأهرامات الكاملة."
         ],
         pharaohs: {
             "خوفو": "خوفو هو الفرعون الثاني من الأسرة الرابعة، بنى الهرم الأكبر في الجيزة 2580 ق.م. ذُكر في بردية وينديده كملك عادل.",
@@ -327,24 +348,56 @@ const EgyptianEncyclopedia = {
             "منقرع": "منقرع آخر ملوك الأسرة الرابعة، بنى الهرم الثالث في الجيزة ارتفاعه 65م مغطى بالجرانيت الأحمر.",
             "رمسيس": "رمسيس الثاني حكم 66 سنة (1279-1213 ق.م)، أنجب 111 ابن و52 بنت، بنى أبو سمبل ومعركة قادش.",
             "توت": "توت عنخ آمون توفي في سن 19 عاماً 1323 ق.م. مقبرته KV62 اكتُشفت سليمة 1922 تحتوي 5396 قطعة.",
-            "حتشبسوت": "حتشبسوت أول فرعون امرأة حكمت 22 سنة (1479-1458 ق.م)، بنت معبد الدير البحري وبعثة بونت."
+            "حتشبسوت": "حتشبسوت أول فرعون امرأة حكمت 22 سنة (1479-1458 ق.م)، بنت معبد الدير البحري وبعثة بونت.",
+            "اخناتون": "إخناتون (أمنحتب الرابع) أحدث ثورة دينية بعبادة إله واحد هو آتون، ونقل العاصمة إلى أخيتاتون (تل العمارنة).",
+            "نفرتيتي": "نفرتيتي زوجة إخناتون وأشهر ملكات مصر جمالاً، تمثالها النصفي في برلين من أيقونات الفن المصري.",
+            "تحتمس": "تحتمس الثالث أعظم قادة مصر العسكريين، خاض 17 حملة وأسس أكبر إمبراطورية في تاريخ مصر القديمة.",
+            "كليوباترا": "كليوباترا السابعة آخر حكام البطالمة (51-30 ق.م)، تحالفت مع يوليوس قيصر ومارك أنطونيو، وبموتها انتهت مصر الفرعونية المستقلة.",
+            "زوسر": "زوسر من الأسرة الثالثة، بنى له المهندس إيمحوتب الهرم المدرج في سقارة، أول هرم في التاريخ."
         },
         gods: [
             "رع إله الشمس الأعظم يُصور برأس صقر ودائرة شمس، يسافر بالقارب الشمسي كل يوم.",
             "أوزوريس إله العالم السفلي والحياة الأبدية، قُتل على يد ست وأُحييَ بإيزيس.",
-            "حورس إله السماء برأس صقر، ابن أوزوريس وإيزيس، رمز الحماية الملكية."
+            "حورس إله السماء برأس صقر، ابن أوزوريس وإيزيس، رمز الحماية الملكية.",
+            "إيزيس إلهة الأمومة والسحر، أعادت زوجها أوزوريس للحياة ورمز للوفاء والحماية.",
+            "أنوبيس إله التحنيط والموتى برأس ابن آوى، يوزن قلب المتوفى أمام ريشة الحق.",
+            "تحوت إله الحكمة والكتابة برأس طائر أبو منجل، اخترع الهيروغليفية وحفظ علوم الآلهة.",
+            "باستت إلهة الحماية والفرح برأس قطة، كان مركز عبادتها مدينة بوباستيس."
+        ],
+        temples: [
+            "معبد الكرنك أكبر مجمع ديني في العالم، بُني عبر 2000 سنة، وتغطي قاعة الأعمدة الكبرى 5000م² بـ134 عموداً ضخماً.",
+            "معبد أبو سمبل بناه رمسيس الثاني، وتتعامد الشمس على وجه تمثاله مرتين سنوياً (22 أكتوبر و22 فبراير).",
+            "معبد الأقصر يرتبط بالكرنك عبر طريق الكباش، وكان مركز احتفالات عيد الأوبت السنوي.",
+            "معبد حتشبسوت في الدير البحري تحفة معمارية بثلاث شُرفات منحوتة في جبل طيبة."
+        ],
+        mummification: [
+            "استغرق التحنيط 70 يوماً: إزالة الأعضاء، التجفيف بملح النطرون، ثم اللف بالكتان والراتنج.",
+            "حُفظت الأعضاء في أربعة أوانٍ كانوبية يحرسها أبناء حورس الأربعة، بينما تُرك القلب في الجسد لأنه مركز الفكر.",
+            "آمن المصريون أن الجسد المحنّط ضروري لبقاء الروح (الكا والبا) في الحياة الأخرى."
+        ],
+        hieroglyphs: [
+            "الهيروغليفية نظام كتابة من أكثر من 700 رمز يجمع بين الصور والأصوات، استُخدم نحو 3000 سنة.",
+            "حجر رشيد المكتشف 1799 حمل النص نفسه بثلاث كتابات، ومكّن شامبليون من فك رموز الهيروغليفية عام 1822.",
+            "كُتبت الهيروغليفية على المعابد وأوراق البردي، وكان الكَتَبة طبقة محترمة في المجتمع المصري."
+        ],
+        dailyLife: [
+            "اعتمد المصريون على نهر النيل في الزراعة، وقسّموا السنة إلى ثلاثة فصول: الفيضان والبذر والحصاد.",
+            "لعب المصريون لعبة 'السنت' اللوحية، واستخدموا الكُحل لحماية العيون وصنعوا الورق من نبات البردي.",
+            "كان الخبز والجعة (البيرة) أساس الغذاء اليومي، وارتدى الناس الكتان الخفيف لملاءمة المناخ الحار."
         ]
     },
     en: {
         greetings: [
             "Welcome. I am your guide to Ancient Egyptian Civilization. How may I assist you?",
-            "Hello. Please ask about pyramids, pharaohs, or temples.",
+            "Hello. Please ask about pyramids, pharaohs, temples, gods, or mummification.",
             "Good evening. Happy to provide information about Ancient Egypt."
         ],
         pyramids: [
             "Great Pyramid of Khufu built 2580-2560 BC, original height 146.6m, 2.3 million stone blocks weighing 6 million tons.",
             "Khafre Pyramid features Sphinx (73m long × 20m high), carved from single 1000-ton rock.",
-            "Khufu Pyramid built by 100,000 seasonal workers over 20 years using 800 million sq ft limestone."
+            "Khufu Pyramid built by 100,000 seasonal workers over 20 years using 800 million sq ft limestone.",
+            "Djoser's Step Pyramid at Saqqara is the world's oldest large stone building, designed by Imhotep around 2670 BC.",
+            "The Bent Pyramid at Dahshur changes angle from 54° to 43°, a transitional step toward true pyramids."
         ],
         pharaohs: {
             "khufu": "Khufu 2nd king of 4th Dynasty, built Great Pyramid of Giza 2580 BC. Mentioned in Weni papyrus as just king.",
@@ -352,8 +405,43 @@ const EgyptianEncyclopedia = {
             "menkaure": "Menkaure last king of 4th Dynasty, built 3rd Giza pyramid 65m high covered in red granite.",
             "ramses": "Ramses II ruled 66 years (1279-1213 BC), fathered 111 sons/52 daughters, built Abu Simbel.",
             "tut": "Tutankhamun died age 19 in 1323 BC. Tomb KV62 discovered intact 1922 with 5396 artifacts.",
-            "hatshepsut": "Hatshepsut first female pharaoh ruled 22 years (1479-1458 BC), built Deir el-Bahri temple."
-        }
+            "hatshepsut": "Hatshepsut first female pharaoh ruled 22 years (1479-1458 BC), built Deir el-Bahri temple.",
+            "akhenaten": "Akhenaten (Amenhotep IV) launched a religious revolution worshipping one god, Aten, and moved the capital to Akhetaten (Amarna).",
+            "nefertiti": "Nefertiti, wife of Akhenaten, is famed for her beauty; her painted bust in Berlin is an icon of Egyptian art.",
+            "thutmose": "Thutmose III, Egypt's greatest military leader, fought 17 campaigns and built the largest empire in ancient Egypt.",
+            "cleopatra": "Cleopatra VII, last Ptolemaic ruler (51-30 BC), allied with Julius Caesar and Mark Antony; her death ended independent pharaonic Egypt.",
+            "djoser": "Djoser of the 3rd Dynasty; his architect Imhotep built the Step Pyramid at Saqqara, the first pyramid in history."
+        },
+        gods: [
+            "Ra, the supreme sun god, depicted with a falcon head and sun disk, sails across the sky in his solar barque each day.",
+            "Osiris, god of the underworld and eternal life, was killed by Set and revived by Isis.",
+            "Horus, the sky god with a falcon head, son of Osiris and Isis, symbol of royal protection.",
+            "Isis, goddess of motherhood and magic, resurrected her husband Osiris and symbolizes loyalty and protection.",
+            "Anubis, jackal-headed god of mummification, weighs the deceased's heart against the feather of truth.",
+            "Thoth, ibis-headed god of wisdom and writing, invented hieroglyphs and preserved the knowledge of the gods.",
+            "Bastet, cat-headed goddess of protection and joy, was worshipped chiefly in the city of Bubastis."
+        ],
+        temples: [
+            "Karnak is the largest religious complex on Earth, built over 2000 years; its Great Hypostyle Hall covers 5000m² with 134 giant columns.",
+            "Abu Simbel, built by Ramses II, is aligned so the sun lights his statue's face twice a year (Oct 22 and Feb 22).",
+            "Luxor Temple links to Karnak via the Avenue of Sphinxes and hosted the annual Opet Festival.",
+            "Hatshepsut's temple at Deir el-Bahri is an architectural masterpiece of three terraces carved into the Theban cliffs."
+        ],
+        mummification: [
+            "Mummification took 70 days: removing organs, drying with natron salt, then wrapping in linen and resin.",
+            "Organs were stored in four canopic jars guarded by the Four Sons of Horus, while the heart was left in the body as the seat of thought.",
+            "Egyptians believed a preserved body was essential for the soul (Ka and Ba) to survive in the afterlife."
+        ],
+        hieroglyphs: [
+            "Hieroglyphs are a writing system of over 700 signs combining pictures and sounds, used for about 3000 years.",
+            "The Rosetta Stone (found 1799) carried the same text in three scripts, letting Champollion decipher hieroglyphs in 1822.",
+            "Hieroglyphs were written on temples and papyrus; scribes were a respected class in Egyptian society."
+        ],
+        dailyLife: [
+            "Egyptians relied on the Nile for farming and split the year into three seasons: flood, planting, and harvest.",
+            "They played the board game 'Senet', used kohl to protect their eyes, and made paper from the papyrus plant.",
+            "Bread and beer were daily staples, and people wore light linen suited to the hot climate."
+        ]
     }
 };
 
@@ -430,29 +518,52 @@ function getSmartResponse(message) {
         return randomPick(data.greetings);
     }
 
-    // أسئلة مباشرة "من هو"
-    if (/من هو|من هي|who is|who was/.test(msg)) {
-        const name = msg.match(/(خوفو|خفرع|منقرع|رمسيس|توت|حتشبسوت|khufu|khafre|menkaure|ramses|tut|hatshepsut)/i);
-        if (name) {
-            const key = name[1].toLowerCase();
-            return data.pharaohs[key] || "هذا الفرعون من أشهر ملوك مصر القديمة. تفضل بزيارة قسم الفراعنة.";
-        }
+    // أسماء الفراعنة (تعمل مع أو بدون "من هو")
+    const nameMatch = msg.match(/(خوفو|خفرع|منقرع|رمسيس|توت|حتشبسوت|اخناتون|نفرتيتي|تحتمس|كليوباترا|زوسر|khufu|khafre|menkaure|ramses|tut|hatshepsut|akhenaten|nefertiti|thutmose|cleopatra|djoser)/i);
+    if (nameMatch && data.pharaohs[nameMatch[1].toLowerCase()]) {
+        return data.pharaohs[nameMatch[1].toLowerCase()];
     }
 
     // الأهرامات
-    if (/هرم|pyramid|خوفو|khufu|خفرع|khafre|جيزة/.test(msg)) {
+    if (/هرم|اهرام|أهرام|pyramid|جيزة|جيزه|سقارة|دهشور|أبو الهول|ابو الهول|sphinx|giza|saqqara/.test(msg)) {
         return randomPick(data.pyramids);
     }
 
+    // المعابد
+    if (/معبد|معابد|temple|كرنك|karnak|الاقصر|الأقصر|luxor|ابو سمبل|أبو سمبل|abu simbel|الدير البحري|deir/.test(msg)) {
+        return randomPick(data.temples);
+    }
+
+    // التحنيط والمومياوات
+    if (/تحنيط|محنط|موميا|موميا|mummif|mummy|mummies|canopic|كانوب|العالم الاخر|العالم الآخر|afterlife/.test(msg)) {
+        return randomPick(data.mummification);
+    }
+
+    // الهيروغليفية والكتابة
+    if (/هيروغليف|كتابة|رشيد|شامبليون|hieroglyph|rosetta|champollion|scribe|كاتب|بردي|papyrus/.test(msg)) {
+        return randomPick(data.hieroglyphs);
+    }
+
+    // الحياة اليومية
+    if (/حياة يومية|الحياة اليومية|daily life|نيل|nile|زراعة|farming|طعام|food|لعبة|سنت|senet|beer|جعة/.test(msg)) {
+        return randomPick(data.dailyLife);
+    }
+
     // الآلهة
-    if (/إله|god|رع|حورس|أوزوريس/.test(msg)) {
+    if (/إله|اله|الهة|آلهة|god|goddess|رع|حورس|أوزوريس|اوزوريس|إيزيس|ايزيس|انوبيس|أنوبيس|تحوت|باستت|isis|osiris|horus|anubis|thoth|bastet|ra/.test(msg)) {
         return randomPick(data.gods);
+    }
+
+    // الفراعنة بشكل عام
+    if (/فرعون|فراعنة|ملك|ملوك|pharaoh|king|queen|ملكة/.test(msg)) {
+        const list = Object.values(data.pharaohs);
+        return randomPick(list);
     }
 
     // ردود افتراضية ذكية
     const defaults = currentChatLang === 'ar' ?
-        ["الحضارة المصرية امتدت 3000 سنة. قل 'من هو رمسيس' أو 'من هو خوفو'.","عذرًا ماذا تقصد؟", "جرب: 'اهلا'، 'من هو توت'، 'الأهرامات'."] :
-        ["Ancient Egypt lasted 3000 years. Try: 'Who is Ramses', 'Who is Khufu', 'Pyramids'.","Excuse me, what do you mean?", "Examples: 'Hello', 'Who is Tut', 'Pyramids'."];
+        ["الحضارة المصرية امتدت 3000 سنة. اسألني عن: الأهرامات، الفراعنة، الآلهة، المعابد، التحنيط، الهيروغليفية، أو الحياة اليومية.","عذرًا، لم أفهم تماماً. جرب 'من هو رمسيس' أو 'معبد الكرنك' أو 'التحنيط'.", "جرب: 'اهلا'، 'من هو توت'، 'الأهرامات'، 'الآلهة'، 'الهيروغليفية'."] :
+        ["Ancient Egypt lasted 3000 years. Ask me about: pyramids, pharaohs, gods, temples, mummification, hieroglyphs, or daily life.","Sorry, I didn't quite get that. Try 'Who is Ramses', 'Karnak temple', or 'mummification'.", "Examples: 'Hello', 'Who is Tut', 'Pyramids', 'Gods', 'Hieroglyphs'."];
 
     return randomPick(defaults);
 }
